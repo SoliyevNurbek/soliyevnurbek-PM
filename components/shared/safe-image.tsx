@@ -10,7 +10,7 @@ type SafeImageProps = Omit<ImageProps, "src"> & {
 export function SafeImage({
   src,
   alt,
-  fallbackSrc = "/portrait.png",
+  fallbackSrc = "/nurbek-soliyev.webp",
   ...props
 }: SafeImageProps) {
   const safeSrc = isSafeAssetPath(src) ? src : fallbackSrc;

@@ -7,6 +7,7 @@ const allowedExternalHosts = new Set([
   "linkedin.com",
   "www.linkedin.com",
   "upwork.com",
+  "urlscan-roan.vercel.app",
   "www.upwork.com"
 ]);
 

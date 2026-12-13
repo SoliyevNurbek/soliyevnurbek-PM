@@ -1,200 +1,119 @@
 "use client";
 
-import { Globe2, Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { useState } from "react";
 
 import { useSite } from "@/components/providers/site-provider";
-import { SafeLink } from "@/components/shared/safe-link";
-import { Button } from "@/components/ui/button";
-import { languageOptions } from "@/data/site";
-import { uiContent } from "@/data/ui-translations";
+import { locales } from "@/data/content";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
+  const { t, locale, setLocale } = useSite();
   const [open, setOpen] = useState(false);
-  const [showLangs, setShowLangs] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { scrollY } = useScroll();
-  const { content, locale, setLocale, theme, toggleTheme } = useSite();
-  const ui = uiContent[locale];
-  const ThemeIcon = theme === "dark" ? Moon : Sun;
+  useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 30));
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setScrolled(latest > 40);
-  });
+  const links = [
+    { href: "#about", label: t.nav.about },
+    { href: "#work", label: t.nav.work },
+    { href: "#services", label: t.nav.services },
+    { href: "#stack", label: t.nav.skills },
+    { href: "#contact", label: t.nav.contact }
+  ];
 
   return (
     <motion.header
-      initial={{ y: -20, opacity: 0 }}
+      initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6"
+      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-x-0 top-0 z-50"
     >
-      <div className="container">
-        <div
-          className={cn(
-            "flex items-center justify-between rounded-2xl border px-4 py-3 transition-all duration-500 sm:px-5",
-            scrolled
-              ? "border-border bg-background shadow-[0_20px_80px_-20px_rgba(15,23,42,0.35)] backdrop-blur-2xl"
-              : "border-transparent bg-transparent"
-          )}
-        >
-          <SafeLink href="/" className="flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-xl border border-border bg-card text-xs font-black tracking-wider text-foreground">
-              {content.hero.name
-                .split(" ")
-                .map((item) => item[0])
-                .join("")
-                .slice(0, 2)}
-            </div>
-            <div className="hidden min-[420px]:block">
-              <p className="text-sm font-bold tracking-[-0.02em] text-foreground">
-                {content.hero.name}
-              </p>
-            </div>
-          </SafeLink>
+      <div
+        className={cn(
+          "transition-all duration-500",
+          scrolled ? "border-b border-line bg-ink/75 backdrop-blur-xl" : "border-b border-transparent"
+        )}
+      >
+        <div className="container flex h-[4.5rem] items-center justify-between">
+          <a href="#top" className="group flex items-center gap-3" aria-label="Nurbek Soliyev">
+            <span className="flex size-10 items-center justify-center rounded-full border border-gold/50 font-display text-sm font-semibold text-gold transition-colors group-hover:bg-gold group-hover:text-ink">
+              NS
+            </span>
+            <span className="hidden font-display text-lg tracking-wide text-ivory sm:block">Nurbek Soliyev</span>
+          </a>
 
-          <nav className="hidden items-center gap-1 md:flex">
-            {content.navItems.map((item) => (
-              <SafeLink
-                key={item.href}
-                href={item.href}
-                className="rounded-lg px-4 py-2 text-[0.8rem] font-medium text-muted-foreground transition-all duration-300 hover:bg-accent-green/10 hover:text-emerald-400"
+          <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
+            {links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="relative text-[0.8rem] uppercase tracking-[0.18em] text-stone transition-colors hover:text-ivory after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-gold after:transition-all after:duration-500 hover:after:w-full"
               >
-                {item.label}
-              </SafeLink>
+                {l.label}
+              </a>
             ))}
           </nav>
 
-          <div className="hidden items-center gap-2 md:flex">
-            <button
-              type="button"
-              aria-label={content.navbar.themeLabel}
-              onClick={toggleTheme}
-              className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-card text-foreground hover:-translate-y-0.5 hover:border-accent-green/35 hover:bg-accent-green/10 hover:text-emerald-400"
-            >
-              <ThemeIcon className="size-4" />
-            </button>
-
-            <div className="relative">
-              <button
-                type="button"
-                aria-label={content.navbar.languageLabel}
-                onClick={() => setShowLangs((value) => !value)}
-                className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-card text-foreground hover:-translate-y-0.5 hover:border-accent-green/35 hover:bg-accent-green/10 hover:text-emerald-400"
-              >
-                <Globe2 className="size-4" />
-              </button>
-
-              <AnimatePresence>
-                {showLangs ? (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    className="absolute right-0 top-12 min-w-28 rounded-2xl border border-border bg-background p-2 shadow-[0_24px_60px_-24px_rgba(15,23,42,0.45)] backdrop-blur-xl"
-                  >
-                    {languageOptions.map((item) => (
-                      <button
-                        key={item.code}
-                        type="button"
-                        onClick={() => {
-                          setLocale(item.code);
-                          setShowLangs(false);
-                        }}
-                        className={cn(
-                          "flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm",
-                          locale === item.code
-                            ? "bg-accent-green/10 text-emerald-400"
-                            : "text-muted-foreground hover:bg-accent-green/10 hover:text-emerald-400"
-                        )}
-                      >
-                        <span>{ui.navbar.languages[item.code]}</span>
-                        {locale === item.code ? <span className="text-xs">•</span> : null}
-                      </button>
-                    ))}
-                  </motion.div>
-                ) : null}
-              </AnimatePresence>
+          <div className="flex items-center gap-3">
+            <div className="flex items-center rounded-full border border-line p-1" role="group" aria-label="Language">
+              {locales.map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  onClick={() => setLocale(l)}
+                  aria-pressed={locale === l}
+                  className={cn(
+                    "rounded-full px-2.5 py-1 text-[0.68rem] font-semibold uppercase tracking-wider transition-colors",
+                    locale === l ? "bg-gold text-ink" : "text-stone hover:text-ivory"
+                  )}
+                >
+                  {l}
+                </button>
+              ))}
             </div>
-
-            <Button asChild variant="ghost" size="sm">
-              <SafeLink href="#contact">{content.navbar.cta}</SafeLink>
-            </Button>
-          </div>
-
-          <div className="flex items-center gap-2 md:hidden">
+            <a href="#contact" className="btn-gold hidden !px-5 !py-2.5 md:inline-flex">
+              {t.nav.cta}
+            </a>
             <button
               type="button"
-              aria-label={content.navbar.themeLabel}
-              onClick={toggleTheme}
-              className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-card text-foreground"
-            >
-              <ThemeIcon className="size-4" />
-            </button>
-            <button
-              aria-label={ui.navbar.menuToggleLabel}
-              className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-card text-foreground"
+              className="flex size-10 items-center justify-center rounded-full border border-line text-ivory lg:hidden"
               onClick={() => setOpen((v) => !v)}
+              aria-label="Menu"
+              aria-expanded={open}
             >
-              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+              {open ? <X className="size-4" /> : <Menu className="size-4" />}
             </button>
           </div>
         </div>
       </div>
 
       <AnimatePresence>
-        {open ? (
-          <motion.div
-            initial={{ opacity: 0, y: -16, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -16, scale: 0.98 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="container md:hidden"
+        {open && (
+          <motion.nav
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="border-b border-line bg-ink/95 backdrop-blur-xl lg:hidden"
           >
-            <div className="mt-3 rounded-2xl border border-border bg-background p-4 shadow-[0_32px_100px_-40px_rgba(15,23,42,0.45)] backdrop-blur-2xl">
-              <div className="space-y-1">
-                {content.navItems.map((item) => (
-                  <SafeLink
-                    key={item.href}
-                    href={item.href}
-                    className="block rounded-xl px-4 py-3 text-sm font-medium text-muted-foreground hover:bg-accent-green/10 hover:text-emerald-400"
-                    onClick={() => setOpen(false)}
-                  >
-                    {item.label}
-                  </SafeLink>
-                ))}
-              </div>
-
-              <div className="mt-3 grid grid-cols-3 gap-2 border-t border-border pt-3">
-                {languageOptions.map((item) => (
-                  <button
-                    key={item.code}
-                    type="button"
-                    onClick={() => setLocale(item.code)}
-                    className={cn(
-                      "rounded-xl border px-3 py-2 text-sm",
-                      locale === item.code
-                        ? "border-accent-green/35 bg-accent-green/10 text-emerald-400"
-                        : "border-border bg-transparent text-muted-foreground"
-                    )}
-                  >
-                    {ui.navbar.languages[item.code]}
-                  </button>
-                ))}
-              </div>
-
-              <div className="mt-3 border-t border-border pt-3">
-                <Button asChild variant="glow" className="w-full">
-                  <SafeLink href="#contact" onClick={() => setOpen(false)}>
-                    {content.navbar.cta}
-                  </SafeLink>
-                </Button>
-              </div>
+            <div className="container flex flex-col py-4">
+              {links.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="border-b border-line py-4 font-display text-2xl text-ivory last:border-0"
+                >
+                  {l.label}
+                </a>
+              ))}
+              <a href="#contact" onClick={() => setOpen(false)} className="btn-gold mt-4">
+                {t.nav.cta}
+              </a>
             </div>
-          </motion.div>
-        ) : null}
+          </motion.nav>
+        )}
       </AnimatePresence>
     </motion.header>
   );
