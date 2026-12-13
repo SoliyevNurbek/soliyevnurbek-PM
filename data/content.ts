@@ -3,7 +3,7 @@ export type Locale = "uz" | "en" | "ru";
 export const defaultLocale: Locale = "uz";
 export const locales: Locale[] = ["uz", "en", "ru"];
 
-export const SITE_URL = "https://soliyevnurbek.uz";
+export const SITE_URL = "https://www.soliyevnurbek.uz";
 
 export const profile = {
   name: "Nurbek Soliyev",

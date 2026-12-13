@@ -23,6 +23,17 @@ const nextConfig = {
   images: {
     remotePatterns: []
   },
+  async redirects() {
+    // One canonical host for Google: the bare domain permanently redirects to www.
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "soliyevnurbek.uz" }],
+        destination: "https://www.soliyevnurbek.uz/:path*",
+        permanent: true
+      }
+    ];
+  },
   async headers() {
     return [
       {
