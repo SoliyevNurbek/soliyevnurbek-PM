@@ -128,8 +128,8 @@ export function Hero() {
             <Image
               src="/nurbek-soliyev.webp"
               alt="Nurbek Soliyev — AI & Full-Stack Developer"
-              width={1000}
-              height={1498}
+              width={960}
+              height={1468}
               priority
               sizes="(min-width: 1024px) 30rem, 90vw"
               className="relative z-10 h-auto w-full [mask-image:linear-gradient(to_bottom,black_70%,transparent)] lg:[mask-image:linear-gradient(to_bottom,black_78%,transparent)]"
