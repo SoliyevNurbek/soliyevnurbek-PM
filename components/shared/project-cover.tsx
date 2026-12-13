@@ -9,6 +9,22 @@ export function ProjectCover({ project, index, className }: { project: Project; 
   const Icon = projectIcons[project.icon];
   const [c1, c2] = project.tint;
 
+  if (project.cover && project.device === "phone") {
+    return (
+      <div className={cn("relative isolate overflow-hidden rounded-[1.4rem] border border-line bg-ink-2", className)}>
+        <Image
+          src={project.cover}
+          alt={`${project.name} — Nurbek Soliyev`}
+          fill
+          sizes="(min-width: 1024px) 40rem, 90vw"
+          className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+        <span className="absolute left-6 top-5 font-display text-sm text-ivory/70">{String(index + 1).padStart(2, "0")}</span>
+        <span className="absolute right-6 top-5 text-[0.65rem] uppercase tracking-[0.3em] text-ivory/70">{project.year}</span>
+      </div>
+    );
+  }
+
   return (
     <div
       className={cn("relative isolate overflow-hidden rounded-[1.4rem] border border-line", className)}
@@ -42,9 +58,9 @@ export function ProjectCover({ project, index, className }: { project: Project; 
             src={project.cover}
             alt={`${project.name} — Nurbek Soliyev`}
             width={1200}
-            height={655}
+            height={750}
             sizes="(min-width: 1024px) 40rem, 90vw"
-            className="h-full w-full object-cover object-top opacity-95"
+            className="h-full w-full object-cover object-top"
           />
         ) : (
           <div className="relative flex h-full flex-col gap-4 p-5 sm:p-7">

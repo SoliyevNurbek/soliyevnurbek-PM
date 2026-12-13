@@ -26,6 +26,8 @@ export type Project = {
   /** Two colours used to paint the generated cover */
   tint: [string, string];
   cover?: string;
+  /** "phone" covers are already framed, so they are shown full-bleed */
+  device?: "phone";
   stack: string[];
   repo: string;
   live?: string;
@@ -36,6 +38,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "kodx",
+    cover: "/projects/kodx.jpg",
     name: "kodx.uz",
     year: "2026",
     icon: "code",
@@ -66,6 +69,7 @@ export const projects: Project[] = [
   },
   {
     slug: "eduverse",
+    cover: "/projects/eduverse.jpg",
     name: "EDUVERSE",
     year: "2026",
     icon: "graduation",
@@ -127,6 +131,7 @@ export const projects: Project[] = [
   },
   {
     slug: "sentrashield",
+    cover: "/projects/sentrashield.jpg",
     name: "SentraShield",
     year: "2026",
     icon: "shield",
@@ -157,6 +162,7 @@ export const projects: Project[] = [
   },
   {
     slug: "edu-test",
+    cover: "/projects/edu-test.jpg",
     name: "EDU Test System",
     year: "2026",
     icon: "clipboard",
@@ -187,6 +193,7 @@ export const projects: Project[] = [
   },
   {
     slug: "nazoratai",
+    cover: "/projects/nazoratai.jpg",
     name: "NazoratAI",
     year: "2026",
     icon: "eye",
@@ -217,6 +224,7 @@ export const projects: Project[] = [
   },
   {
     slug: "smartplan",
+    cover: "/projects/smartplan.jpg",
     name: "SmartPlanAI",
     year: "2026",
     icon: "home",
@@ -231,6 +239,7 @@ export const projects: Project[] = [
   },
   {
     slug: "aisymptom",
+    cover: "/projects/aisymptom.jpg",
     name: "AI Symptom Assistant",
     year: "2026",
     icon: "heart",
@@ -245,6 +254,7 @@ export const projects: Project[] = [
   },
   {
     slug: "cyberscan",
+    cover: "/projects/cyberscan.jpg",
     name: "CyberScan Pro",
     year: "2026",
     icon: "scan",
@@ -260,6 +270,7 @@ export const projects: Project[] = [
   },
   {
     slug: "safework",
+    cover: "/projects/safework.jpg",
     name: "SafeWork System",
     year: "2026",
     icon: "users",
@@ -274,6 +285,8 @@ export const projects: Project[] = [
   },
   {
     slug: "openbudget",
+    cover: "/projects/openbudget.jpg",
+    device: "phone",
     name: "OpenBudget Bot",
     year: "2026",
     icon: "vote",
@@ -288,6 +301,8 @@ export const projects: Project[] = [
   },
   {
     slug: "president-math",
+    cover: "/projects/president-math.jpg",
+    device: "phone",
     name: "President School Math",
     year: "2026",
     icon: "calculator",
@@ -302,6 +317,8 @@ export const projects: Project[] = [
   },
   {
     slug: "planios",
+    cover: "/projects/planios.jpg",
+    device: "phone",
     name: "Planios",
     year: "2026",
     icon: "calendar",
@@ -316,6 +333,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ratingnt",
+    cover: "/projects/ratingnt.jpg",
     name: "RatingNT",
     year: "2026",
     icon: "star",
@@ -330,6 +348,7 @@ export const projects: Project[] = [
   },
   {
     slug: "bankilova",
+    cover: "/projects/bankilova.jpg",
     name: "Bankilova",
     year: "2026",
     icon: "bank",
@@ -344,6 +363,7 @@ export const projects: Project[] = [
   },
   {
     slug: "edumvp",
+    cover: "/projects/edumvp.jpg",
     name: "EduMVP Portal",
     year: "2026",
     icon: "school",

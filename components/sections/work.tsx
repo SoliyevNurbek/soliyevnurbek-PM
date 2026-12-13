@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -98,6 +99,17 @@ export function Work() {
                   href={p.live ?? p.repo}
                   className="group relative flex h-full flex-col bg-ink p-7 transition-colors duration-500 hover:bg-ink-2"
                 >
+                  {p.cover && (
+                    <div className="relative mb-6 aspect-[16/10] overflow-hidden rounded-xl border border-line bg-ink-2">
+                      <Image
+                        src={p.cover}
+                        alt={`${p.name} — Nurbek Soliyev`}
+                        fill
+                        sizes="(min-width: 1024px) 26rem, (min-width: 640px) 45vw, 90vw"
+                        className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                      />
+                    </div>
+                  )}
                   <div className="flex items-start justify-between">
                     <span
                       className="flex size-11 items-center justify-center rounded-xl border border-line"
